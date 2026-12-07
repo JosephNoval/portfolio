@@ -1,117 +1,541 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Joseph Noval | Portfolio</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joseph Noval | Full-stack .NET Developer</title>
+<meta name="description" content="Joseph Noval, full-stack .NET developer from Cebu, Philippines. C#, ASP.NET Core, Angular, Vue/Quasar, SQL, Azure.">
+<meta property="og:title" content="Joseph Noval | Full-stack .NET Developer">
+<meta property="og:description" content="Seven years building business software with C#, .NET, Angular and Vue. Now shipping my own apps.">
+<meta property="og:image" content="joseph.jpg">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EAF0EE;
+  --paper-2:#DCE6E3;
+  --ink:#0F2233;
+  --ink-soft:#43566A;
+  --sea:#0B6E6E;
+  --reef:#1F9E8F;
+  --sun:#E9B949;
+  --line:#BFCFCB;
+  --feature:#0F2233;
+  --contact:#0B6E6E;
+  --on-accent:#fff;
+  --ring:#fff;
+  --now:#9a7412;
+  color-scheme:light;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --wrap:1120px;
+}
+:root[data-theme="dark"]{--paper:#0D1821;--paper-2:#16252F;--ink:#E4ECEA;--ink-soft:#A3B4BD;--sea:#4CC3B3;--reef:#2FB09F;--sun:#E9B949;--line:#29394A;--feature:#132634;--contact:#0C4A4A;--on-accent:#07141B;--ring:#1C2E3B;--now:#E9B949;color-scheme:dark;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0D1821;--paper-2:#16252F;--ink:#E4ECEA;--ink-soft:#A3B4BD;--sea:#4CC3B3;--reef:#2FB09F;--sun:#E9B949;--line:#29394A;--feature:#132634;--contact:#0C4A4A;--on-accent:#07141B;--ring:#1C2E3B;--now:#E9B949;color-scheme:dark;}}
+*{box-sizing:border-box}
+body{transition:background-color .25s,color .25s}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--sea);text-underline-offset:3px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:2px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;font-weight:800;letter-spacing:-0.02em}
+h2{font-size:clamp(1.9rem,3.6vw,2.6rem);margin-bottom:28px}
+h3{font-size:1.35rem;font-weight:600;letter-spacing:-0.01em}
+p{margin:0 0 1em;max-width:68ch}
+
+/* header */
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.top .name{font-family:var(--display);font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none}
+.top nav{display:flex;gap:22px;flex-wrap:wrap}
+.top nav a{color:var(--ink-soft);text-decoration:none;font-weight:500}
+.top nav a:hover{color:var(--sea)}
+.theme{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:.9rem;font-weight:500;cursor:pointer}
+.theme:hover{border-color:var(--sea);color:var(--sea)}
+.theme svg{width:18px;height:18px}
+.theme .moon{display:none}
+:root[data-theme="dark"] .theme .sun{display:none}:root[data-theme="dark"] .theme .moon{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme .sun{display:none}:root:not([data-theme="light"]) .theme .moon{display:block}}
+.top nav{align-items:center}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 220px;gap:48px;align-items:end;padding:64px 0 72px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5.2rem);font-weight:800;max-width:15ch}
+.hero .lede{font-size:1.2rem;color:var(--ink-soft);margin-top:28px;max-width:56ch}
+.hero .photo{width:220px;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--ring);box-shadow:0 0 0 1px var(--line)}
+.hero .photo img{width:100%;height:100%;object-fit:cover;display:block}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.primary:hover{background:var(--sea);border-color:var(--sea);color:var(--on-accent)}
+.btn.ghost{color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.status{display:flex;align-items:center;gap:10px;margin-top:22px;color:var(--ink-soft);font-size:.95rem}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--reef);box-shadow:0 0 0 4px rgba(31,158,143,.2)}
+
+section{padding:88px 0}
+section + section{border-top:1px solid var(--line)}
+
+/* timeline: the one bold element */
+.tide{position:relative;margin:8px 0 56px;padding-top:8px}
+.lanes{position:relative}
+.lane{position:relative;height:74px}
+.bar{position:absolute;bottom:14px;height:22px;border-radius:11px;background:var(--sea)}
+.bar.part{background:var(--reef);opacity:.8;height:14px;bottom:18px}
+.bar.own{background:repeating-linear-gradient(135deg,var(--sea) 0 8px,var(--reef) 8px 16px)}
+.bar .lbl{position:absolute;bottom:30px;left:0;white-space:nowrap;font-size:.92rem;line-height:1.25}
+.bar.part .lbl{bottom:24px}
+.bar .lbl b{display:block;font-family:var(--display);font-weight:600;font-size:1.02rem;color:var(--ink)}
+.bar .lbl span{color:var(--ink-soft)}
+.bar.right .lbl{left:auto;right:0;text-align:right}
+.now{position:absolute;top:-6px;bottom:0;width:0;border-left:2px dashed var(--sun)}
+.now span{position:absolute;top:-26px;left:-12px;font-size:.8rem;font-weight:600;color:var(--now)}
+.axis{position:relative;height:30px;border-top:2px solid var(--ink)}
+.tick{position:absolute;top:0;transform:translateX(-50%);font-size:.85rem;color:var(--ink-soft);padding-top:8px}
+.tick::before{content:"";position:absolute;top:-2px;left:50%;width:2px;height:8px;background:var(--ink)}
+.tide-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tide-inner{min-width:760px;padding:28px 16px 0 16px}
+.swipe{display:none;font-size:.85rem;color:var(--ink-soft);margin:-36px 0 40px}
+@media (max-width:800px){.swipe{display:block}}
+
+.roles{display:grid;gap:0}
+.role{display:grid;grid-template-columns:240px 1fr;gap:32px;padding:28px 0;border-top:1px solid var(--line)}
+.role:first-child{border-top:none;padding-top:0}
+.role .when{color:var(--ink-soft);font-size:.95rem}
+.role .when strong{display:block;color:var(--ink);font-family:var(--display);font-size:1.15rem;font-weight:600}
+.role ul{margin:10px 0 0;padding-left:1.1em}
+.role li{margin:4px 0;max-width:70ch}
+.role li b{font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding:0;list-style:none}
+.tags li{font-size:.82rem;padding:3px 10px;border-radius:999px;background:var(--paper-2);color:var(--ink);margin:0}
+
+/* projects */
+.feature{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;background:var(--feature);color:#EAF0EE;border-radius:28px;padding:48px;box-shadow:0 0 0 1px var(--line);margin-bottom:56px}
+.feature h3{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;color:#fff}
+.feature .kind{color:#9FD8CF;font-weight:500;margin:8px 0 18px}
+.feature p{color:#D3DFE0}
+.feature .tags li{background:rgba(255,255,255,.1);color:#EAF0EE}
+.feature ul.points{margin:0;padding:0;list-style:none}
+.feature ul.points li{padding:14px 0;border-top:1px solid rgba(255,255,255,.14);color:#D3DFE0}
+.feature ul.points li:first-child{border-top:none;padding-top:0}
+.feature ul.points b{color:#fff;font-weight:600;display:block}
+.pill{text-decoration:none;display:inline-block;font-size:.82rem;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--sun);color:#0F2233}
+
+.plist{display:grid;grid-template-columns:repeat(2,1fr);gap:56px 48px}
+.proj h3{margin-bottom:4px}
+.proj .kind{color:var(--sea);font-weight:500;margin-bottom:12px}
+.proj .state{font-size:.85rem;color:var(--ink-soft);margin-top:10px}
+.bench{margin-top:56px;padding-top:28px;border-top:1px solid var(--line);color:var(--ink-soft)}
+.bench strong{color:var(--ink)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.skills h3{font-size:1.1rem;margin-bottom:14px}
+.skills dl{margin:0;display:grid;grid-template-columns:1fr auto;row-gap:8px;column-gap:16px}
+.skills dt{margin:0}
+.skills dd{margin:0;color:var(--ink-soft);font-variant-numeric:tabular-nums;text-align:right}
+.skills .row{display:contents}
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
+.edu ul{margin:0;padding:0;list-style:none}
+.edu li{margin:0 0 12px}
+.edu li span{display:block;color:var(--ink-soft);font-size:.95rem}
+
+/* contact */
+.contact{background:var(--contact);color:#fff;padding:96px 0 40px}
+.contact h2{color:#fff;font-size:clamp(2.2rem,5vw,3.6rem);max-width:18ch}
+.contact p{color:#D6EEEA;font-size:1.15rem}
+.contact .mail{display:inline-block;font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,3.4vw,2.2rem);color:#fff;margin:16px 0 28px;word-break:break-all}
+.contact .mail:hover{color:var(--sun)}
+.contact .links{display:flex;gap:24px;flex-wrap:wrap}
+.contact .links a{color:#fff;font-weight:600}
+.foot{margin-top:80px;padding-top:24px;border-top:1px solid rgba(255,255,255,.25);font-size:.9rem;color:#BFE3DD;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:32px;padding-top:40px}
+  .hero .photo{width:140px;order:-1}
+  .role{grid-template-columns:1fr;gap:6px}
+  .feature{grid-template-columns:1fr;padding:32px 24px;gap:28px}
+  .plist{grid-template-columns:1fr;gap:44px}
+  .skills{grid-template-columns:1fr;gap:36px}
+  .edu{grid-template-columns:1fr}
+  section{padding:64px 0}
+}
+@media (max-width:560px){
+  .top nav{gap:14px;font-size:.95rem}
+  .top{flex-direction:column;align-items:flex-start;gap:8px}
+  .top{position:relative}
+  .theme{position:absolute;top:16px;right:0;height:34px;padding:0 12px}
+}
+a.pill:hover{background:#fff;color:#0F2233}
+
+.wides{display:grid;gap:64px;margin-bottom:64px}
+.proj.wide{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start;margin-bottom:64px}
+.shots{margin:0;display:grid;gap:14px;background:var(--paper-2);border-radius:24px;padding:28px 24px 20px}
+.shots a.shot-main{display:block;border-radius:12px}
+.shots img{display:block;width:100%;height:auto}
+.thumbs{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.thumbs a{display:block;text-decoration:none;color:var(--ink);font-size:.88rem;font-weight:500;border-radius:10px}
+.thumbs a span{display:block;margin-top:4px}
+.thumbs a:hover span{color:var(--sea);text-decoration:underline}
+.thumbs a.txt span{color:var(--sea);text-decoration:underline;text-underline-offset:3px}
+.thumbs.links{grid-template-columns:repeat(3,auto);justify-content:start;gap:20px}
+.shots figcaption{font-size:.85rem;color:var(--ink-soft)}
+@media (max-width:900px){.proj.wide{grid-template-columns:1fr;gap:24px}}
+@media (max-width:560px){.shots{padding:18px 14px 14px}.thumbs{grid-template-columns:1fr 1fr}.thumbs a.txt{grid-column:1/-1}}
+
+.lb{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100vw;height:100vh;background:transparent;color:#fff}
+.lb::backdrop{background:rgba(8,16,24,.95);backdrop-filter:blur(4px)}
+.lb[open]{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:94vw}
+.lb img{max-width:94vw;max-height:80vh;width:auto;height:auto;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff}
+.lb figcaption{font-size:.95rem;color:#D6E2E0;text-align:center}
+.lb button{position:fixed;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb button:hover{background:rgba(255,255,255,.26)}
+.lb .lb-close{top:18px;right:18px}
+.lb .lb-prev{left:18px;top:50%;transform:translateY(-50%)}
+.lb .lb-next{right:18px;top:50%;transform:translateY(-50%)}
+.lb .lb-count{font-variant-numeric:tabular-nums;opacity:.8}
+@media (max-width:560px){.lb .lb-prev,.lb .lb-next{top:auto;bottom:18px;transform:none}.lb img{max-height:72vh}}
+.shots a[data-lb]{cursor:zoom-in}
+</style>
 </head>
 <body>
-  <!-- Header -->
-  <header class="header">
-    <div class="container">
-      <h1 class="logo">Joseph Noval</h1>
-      <nav>
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
+
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="#">Joseph Noval</a>
+    <nav aria-label="Sections">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <button class="theme" type="button" id="theme" aria-label="Switch to dark theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        <span id="theme-label">Light</span>
+      </button>
+    </nav>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container">
-      <h2>Full-Stack Developer</h2>
-      <p>Building secure, scalable, and user-friendly applications.</p>
-      <a href="#projects" class="btn">View My Work</a>
-    </div>
-  </section>
-
-  <!-- About -->
-  <section id="about" class="about container">
-    <h2>About Me</h2>
-    <p>
-      I’m a full-stack developer skilled in C#, .NET, Angular, Vue.js, and Quasar.
-      Experienced in backend APIs, cloud integrations, and frontend frameworks.
-      I also built the Barangay Information System (BIS), streamlining local
-      government processes with dashboards, transactions, and reporting.
-    </p>
-  </section>
-
-  <!-- Skills -->
-  <section id="skills" class="skills container">
-    <h2>Skills</h2>
-    <div class="skills-grid">
-      <div>
-        <h3>Frontend</h3>
-        <ul>
-          <li>Angular</li>
-          <li>Vue.js</li>
-          <li>Quasar</li>
-          <li>Blazor</li>
-        </ul>
+  <div class="hero">
+    <div>
+      <h1>Full-stack .NET developer from Cebu, Philippines.</h1>
+      <p class="lede">I'm a C# / Angular developer with seven years of building business software. For the past 4+ years I've worked on a production platform at Sourcepass, across its API, web app, desktop app and Azure data pipelines. On the side I build my own apps, using AI coding tools to move faster while I own the design, reviews and testing.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:novaljoseph28@gmail.com">Email me</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/joseph-noval/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
+    </div>
+    <div class="photo"><img src="joseph.jpg" alt="Portrait of Joseph Noval" width="298" height="298"></div>
+  </div>
+</div>
+
+<main>
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+
+    <div class="tide-scroll" role="img" aria-label="Timeline: Ten.28 Business Consultancy Dec 2019 to Jun 2022, CreativeSims part-time Apr 2021 to Aug 2022, Sourcepass Jun 2022 to present, own ZZN apps on the side from 2025 to now.">
+      <div class="tide-inner">
+        <div class="tide" aria-hidden="true">
+          <div class="lanes">
+            <div class="lane">
+              <div class="bar" style="left:0;width:35.2%"><div class="lbl"><b>Ten.28</b><span>C# / Angular</span></div></div>
+              <div class="bar right" style="left:36.3%;width:62.5%"><div class="lbl"><b>Sourcepass, Inc.</b><span>C# / Angular, current, remote</span></div></div>
+            </div>
+            <div class="lane">
+              <div class="bar part" style="left:19%;width:19%"><div class="lbl"><b>CreativeSims</b><span>C#, part-time</span></div></div>
+              <div class="bar part own right" style="left:72.6%;width:26.2%"><div class="lbl"><b>Own apps</b><span>ZZN, side projects</span></div></div>
+            </div>
+            <div class="now" style="left:98.8%"><span>now</span></div>
+          </div>
+          <div class="axis">
+            <span class="tick" style="left:1.2%">2020</span>
+            <span class="tick" style="left:15.5%">2021</span>
+            <span class="tick" style="left:29.8%">2022</span>
+            <span class="tick" style="left:44%">2023</span>
+            <span class="tick" style="left:58.3%">2024</span>
+            <span class="tick" style="left:72.6%">2025</span>
+            <span class="tick" style="left:86.9%">2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="swipe">Swipe the timeline to see all years.</p>
+
+    <div class="roles">
+      <article class="role">
+        <div class="when"><strong>Sourcepass, Inc.</strong>C# / Angular Developer<br>Jun 2022 – Present<br>Remote</div>
+        <div>
+          <p style="margin:0 0 6px">U.S. managed IT and cybersecurity services provider, headquartered in New York. I work across the whole product.</p>
+          <ul>
+            <li><b>API:</b> design and build backend APIs in C# and .NET, and keep every API and database query responding in under one second.</li>
+            <li><b>Integrations:</b> connected 8 third-party platforms through Azure WebJobs and background services, covering PSA, RMM, CRM, finance, email and security tools.</li>
+            <li><b>Data warehousing:</b> build and manage Azure Synapse notebooks and pipelines that process large volumes of data every day.</li>
+            <li><b>Web app:</b> build Angular front-end features, including real-time updates with SignalR.</li>
+            <li><b>Desktop app:</b> maintain the desktop version, which runs the web app inside a desktop shell.</li>
+            <li><b>Code reviews:</b> review code across all of the product's repositories: API, Angular web app, Azure Synapse, and the Android and iOS apps. I review 4–6 pull requests from teammates each week.</li>
+            <li><b>How I work:</b> ship 1–3 pull requests a day by breaking work into tasks of 4 hours or less, and debug production issues for scalability and reliability.</li>
+            <li><b>AI tools:</b> use Cursor every day to speed up coding, debugging and code reviews.</li>
+          </ul>
+          <ul class="tags"><li>C#</li><li>.NET 6</li><li>Angular</li><li>MSSQL</li><li>MySQL</li><li>Azure Synapse</li><li>Azure WebJobs</li><li>SignalR</li><li>Docker</li><li>Swagger</li><li>AutoMapper</li><li>Cursor</li></ul>
+        </div>
+      </article>
+      <article class="role">
+        <div class="when"><strong>CreativeSims</strong>C# Developer, part-time<br>Apr 2021 – Aug 2022</div>
+        <div>
+          <ul>
+            <li>Designed and optimized backend API services.</li>
+            <li>Fixed bugs and wrote unit tests with xUnit, AutoFixture and NSubstitute.</li>
+            <li>Integrated Azure Cosmos DB for cloud storage.</li>
+          </ul>
+          <ul class="tags"><li>C#</li><li>ASP.NET MVC</li><li>Azure Cosmos DB</li><li>xUnit</li><li>NSubstitute</li><li>AutoFixture</li></ul>
+        </div>
+      </article>
+      <article class="role">
+        <div class="when"><strong>Ten.28 Business Consultancy</strong>C# / Angular Developer<br>Dec 2019 – Jun 2022</div>
+        <div>
+          <ul>
+            <li>Built web applications integrated with SAP Business One.</li>
+            <li>Developed and maintained backend APIs and MSSQL databases.</li>
+            <li>Optimized queries and improved performance for client-facing apps.</li>
+            <li>Built responsive, cross-browser interfaces.</li>
+          </ul>
+          <ul class="tags"><li>C#</li><li>ASP.NET MVC</li><li>MSSQL</li><li>SAP DI API</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Personal projects</h2>
+    <p style="margin:-12px 0 32px;color:var(--ink-soft)">Apps I design and build on my own time. Apart from the Barangay Information System, I build them with Claude as my coding assistant, while I own the architecture, reviews and testing.</p>
+
+    <article class="feature">
+      <div>
+        <a class="pill" href="https://play.google.com/store/apps/details?id=com.josephnoval.touchlock" target="_blank" rel="noopener">Get it on Google Play</a>
+        <h3 style="margin-top:18px">ZZN Touch Lock</h3>
+        <p class="kind">Android app</p>
+        <p>Locks the touchscreen so a child can watch a video without tapping out of it, and gives parents simple screen-time limits. Free to use, with a one-time Pro upgrade.</p>
+        <ul class="tags"><li>Android</li><li>Kotlin</li><li>Google Play Billing</li><li>GitHub Actions</li><li>Claude</li><li>English &amp; Filipino</li></ul>
+      </div>
+      <ul class="points">
+        <li><b>Lock and unlock your way</b>Lock from a button or the Quick Settings tile; unlock with a double tap, the phone's screen lock, or an app PIN with fingerprint or face.</li>
+        <li><b>Screen-time limits</b>Lock later, up to five schedules, and a Time's up screen a child can't tap past.</li>
+        <li><b>Payments without a server</b>One-time Pro purchase through Google Play Billing, with offline caching, purchase restore and free Pro for early users.</li>
+        <li><b>Automated releases</b>Every push to the release branch builds, signs and uploads a new version to Google Play with GitHub Actions.</li>
+      </ul>
+    </article>
+
+    <article class="proj wide">
+      <div class="wtext">
+        <h3>ZZN Kaha</h3>
+        <p class="kind">Offline POS for small businesses: Flutter app for phone, tablet and laptop</p>
+        <p>Cash register, order queue, inventory, expenses and owner shares in one app that runs fully offline with no server, and supports more than one cashier. It will go live first at my family's restaurant, then come to Google Play with setups for cafés, retail stores and service shops.</p>
+        <ul class="tags"><li>Flutter</li><li>Dart</li><li>Offline-first</li><li>Android</li><li>Claude</li></ul>
+        <p class="state">In development</p>
+      </div>
+      <figure class="shots">
+        <a class="shot-main" href="shots/kaha-main.webp" data-seq="0" data-lb data-title="ZZN Kaha: cashier screen (tablet)"><img src="shots/kaha-hero.webp" alt="ZZN Kaha on a tablet (cashier screen with menu, open bills and order total) and on a phone (order taker with table picker)" loading="lazy" width="1500" height="1076"></a>
+        <div class="thumbs">
+          <a href="shots/kaha-kitchen.webp" data-seq="2" data-lb data-title="ZZN Kaha: kitchen order queue"><img src="shots/kaha-kitchen-thumb.webp" alt="Kitchen order queue with new, preparing and ready-to-serve columns" loading="lazy" width="700" height="533"><span>Kitchen queue</span></a>
+          <a href="shots/kaha-pay.webp" data-seq="3" data-lb data-title="ZZN Kaha: payment"><img src="shots/kaha-pay-thumb.webp" alt="Payment screen with cash, GCash, Maya and split options" loading="lazy" width="700" height="501"><span>Payment</span></a>
+          <a href="shots/kaha-order.webp" data-seq="1" data-lb data-title="ZZN Kaha: order taker (phone)" class="txt"><span>Order taker</span></a>
+        </div>
+        <figcaption>Screens from the app's design mockups. Click any screen to view it larger.</figcaption>
+      </figure>
+    </article>
+    <article class="proj wide">
+      <div class="wtext">
+        <h3>ZZN FamSafe</h3>
+        <p class="kind">Family safety app</p>
+        <p>Location sharing and SOS alerts for families. Built to use very little mobile data: batched, motion-aware location uploads, offline queuing and self-hosted map tiles.</p>
+        <ul class="tags"><li>.NET API</li><li>Traccar</li><li>PostgreSQL</li><li>MapLibre GL JS</li><li>Protomaps</li><li>Caddy</li><li>Oracle Cloud</li><li>Claude</li></ul>
+        <p class="state">In development</p>
+      </div>
+      <figure class="shots">
+        <a class="shot-main" href="shots/fam-main.webp" data-seq="1" data-lb data-title="ZZN FamSafe: family map with SOS"><img src="shots/fam-hero.webp" alt="ZZN FamSafe on three phones: welcome screen, family map with SOS button, and location history playback" loading="lazy" width="1300" height="866"></a>
+        <div class="thumbs links">
+          <a href="shots/fam-welcome.webp" data-seq="0" data-lb data-title="ZZN FamSafe: welcome" class="txt"><span>Welcome</span></a>
+          <a href="shots/fam-main.webp" data-seq="1" data-lb data-title="ZZN FamSafe: family map with SOS" class="txt"><span>Family map</span></a>
+          <a href="shots/fam-history.webp" data-seq="2" data-lb data-title="ZZN FamSafe: location history" class="txt"><span>Location history</span></a>
+        </div>
+        <figcaption>Screens from the app's design mockups. Click the phones or a name to view a screen larger.</figcaption>
+      </figure>
+    </article>
+    <div class="plist">
+      <article class="proj">
+        <h3>ZZN Business Hub</h3>
+        <p class="kind">Business operations platform</p>
+        <p>Sales, inventory, procurement, workforce, payroll, expenses and reporting in one system, designed to sell as cloud SaaS or on-premise. Multi-tenant modular monolith with an offline-first point-of-sale.</p>
+        <ul class="tags"><li>ASP.NET Core 8</li><li>EF Core</li><li>MySQL</li><li>Quasar / Vue 3</li><li>SignalR</li><li>Redis</li><li>Hangfire</li><li>MinIO</li><li>IndexedDB</li><li>Docker</li><li>Claude</li></ul>
+        <p class="state">In development</p>
+      </article>
+      <article class="proj">
+        <h3>Barangay Information System</h3>
+        <p class="kind">Local government system</p>
+        <p>Full-stack system that helps barangay offices manage residents, service requests and transactions, with dashboards, document generation, data exports and audit trails.</p>
+        <ul class="tags"><li>.NET 8</li><li>C#</li><li>MySQL</li><li>Entity Framework</li><li>Vue.js</li><li>Quasar</li><li>ECharts</li></ul>
+      </article>
+      
+      
+          <article class="proj">
+        <h3>Past Me</h3>
+        <p class="kind">One-tap mobile and web game</p>
+        <p style="margin:0 0 12px"><a href="https://past-me.zzngames.workers.dev/" target="_blank" rel="noopener">Play Past Me in your browser</a></p>
+        <p>A side-scrolling runner where every failed run leaves a frozen ghost in the level, so your past attempts become stepping stones. One TypeScript code base ships as an installable web app, an Android app and a CrazyGames build, with a daily leaderboard that replays and checks each run on the server.</p>
+        <ul class="tags"><li>TypeScript</li><li>Canvas 2D</li><li>Web Audio</li><li>Vite</li><li>PWA</li><li>Capacitor</li><li>Cloudflare Workers</li><li>D1</li><li>Vitest</li><li>GitHub Actions</li><li>Claude</li></ul>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
       <div>
         <h3>Backend</h3>
+        <dl>
+          <div class="row"><dt>C#</dt><dd>7 yrs</dd></div>
+          <div class="row"><dt>ASP.NET Web API</dt><dd>7 yrs</dd></div>
+          <div class="row"><dt>.NET 6</dt><dd>4 yrs</dd></div>
+          <div class="row"><dt>ASP.NET Core</dt><dd>3 yrs</dd></div>
+          <div class="row"><dt>.NET Framework</dt><dd>3 yrs</dd></div>
+          <div class="row"><dt>.NET 8</dt><dd>1 yr</dd></div>
+          <div class="row"><dt>Entity Framework, LINQ</dt><dd>3 yrs</dd></div>
+          <div class="row"><dt>Dapper</dt><dd>4 yrs</dd></div>
+          <div class="row"><dt>MSSQL</dt><dd>7 yrs</dd></div>
+          <div class="row"><dt>MySQL</dt><dd>2 yrs</dd></div>
+          <div class="row"><dt>Azure Cosmos DB</dt><dd>1 yr</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>Frontend and mobile</h3>
+        <dl>
+          <div class="row"><dt>Angular</dt><dd>4 yrs</dd></div>
+          <div class="row"><dt>TypeScript</dt><dd>4 yrs</dd></div>
+          <div class="row"><dt>CSS3, Sass</dt><dd>4 yrs</dd></div>
+          <div class="row"><dt>Vue.js</dt><dd>3 yrs</dd></div>
+          <div class="row"><dt>Quasar Framework</dt><dd>3 yrs</dd></div>
+          <div class="row"><dt>HTML5</dt><dd>3 yrs</dd></div>
+          <div class="row"><dt>JavaScript</dt><dd>2 yrs</dd></div>
+          <div class="row"><dt>Blazor, Radzen</dt><dd>1 yr</dd></div>
+          <div class="row"><dt>Alpine.js</dt><dd>1 yr</dd></div>
+          <div class="row"><dt>Kotlin (Android)</dt><dd>own apps</dd></div>
+          <div class="row"><dt>Flutter, Dart</dt><dd>own apps</dd></div>
+          <div class="row"><dt>Android and iOS code reviews</dt><dd>at work</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>Cloud, integration and tools</h3>
+        <dl>
+          <div class="row"><dt>Git</dt><dd>4 yrs</dd></div>
+          <div class="row"><dt>Swagger, AutoMapper</dt><dd>4 yrs</dd></div>
+          <div class="row"><dt>SAP Business One integration</dt><dd>3 yrs</dd></div>
+          <div class="row"><dt>Azure Synapse</dt><dd>2 yrs</dd></div>
+          <div class="row"><dt>Azure WebJobs</dt><dd>2 yrs</dd></div>
+          <div class="row"><dt>SignalR</dt><dd>2 yrs</dd></div>
+          <div class="row"><dt>Third-party API integration</dt><dd>2 yrs</dd></div>
+          <div class="row"><dt>xUnit, AutoFixture, NSubstitute</dt><dd>1 yr</dd></div>
+          <div class="row"><dt>Docker, GitHub Actions</dt><dd>recent</dd></div>
+          <div class="row"><dt>AI-assisted development (Cursor at work, Claude for my own apps)</dt><dd>daily</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="edu">
+      <div>
+        <h3 style="margin-bottom:14px">Education</h3>
         <ul>
-          <li>C# / .NET 6+</li>
-          <li>ASP.NET Core</li>
-          <li>Web API</li>
-          <li>Entity Framework</li>
+          <li>BS Computer Science<span>University of the Visayas, 2011 – 2013</span><span>2 years of coursework</span></li>
+          <li>BS Criminology<span>University of the Visayas, 2013 – 2016</span></li>
         </ul>
       </div>
       <div>
-        <h3>Others</h3>
+        <h3 style="margin-bottom:14px">Training</h3>
         <ul>
-          <li>Azure Synapse</li>
-          <li>SignalR</li>
-          <li>Git</li>
-          <li>SAP Integration</li>
+          <li>Quasar V1: Cross-Platform Apps (Vue 2, Vuex, Firebase)<span>Udemy, 2020</span></li>
+          <li>Quasar V1: PWA (Vue 2, Firebase, Node.js, Express)<span>Udemy, 2020</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-bottom:14px">Languages</h3>
+        <ul>
+          <li>English<span>Professional working proficiency</span></li>
+          <li>Cebuano and Filipino<span>Native</span></li>
         </ul>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+</main>
 
-  <!-- Projects -->
-  <section id="projects" class="projects container">
-    <h2>Projects</h2>
-    <div class="project-card">
-      <h3>Barangay Information System (BIS)</h3>
-      <p>
-        A full-stack project featuring resident management, service requests,
-        transactions, dashboards, and reporting. Built using C#, ASP.NET,
-        MSSQL, Angular, and Quasar.
-      </p>
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Want to talk about a project?</h2>
+    <p>The quickest way to reach me is by email.</p>
+    <a class="mail" href="mailto:novaljoseph28@gmail.com">novaljoseph28@gmail.com</a>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/joseph-noval/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
-    <div class="project-card">
-      <h3>Other Work</h3>
-      <p>
-        Developed scalable APIs, real-time apps with SignalR, and enterprise
-        integrations with SAP Business One.
-      </p>
+    <div class="foot">
+      <span>Joseph Noval, Santa Fe, Cebu, Philippines</span>
+      <span>Timezone: UTC+8</span>
     </div>
-  </section>
+  </div>
+</footer>
 
-  <!-- Contact -->
-  <section id="contact" class="contact container">
-    <h2>Contact</h2>
-    <p>Let’s connect! You can reach me at:</p>
-    <ul>
-      <li>Email: <a href="mailto:joseph@example.com">joseph@example.com</a></li>
-      <li>LinkedIn: <a href="#">linkedin.com/in/josephnoval</a></li>
-      <li>GitHub: <a href="#">github.com/josephnoval</a></li>
-    </ul>
-  </section>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <p>© 2025 Joseph Noval. All rights reserved.</p>
-  </footer>
-
-  <script src="script.js"></script>
+<dialog class="lb" id="lb" aria-label="Screen viewer">
+  <button class="lb-close" type="button" aria-label="Close">&times;</button>
+  <button class="lb-prev" type="button" aria-label="Previous screen">&#8249;</button>
+  <figure><img id="lb-img" alt=""><figcaption><span id="lb-title"></span> <span class="lb-count" id="lb-count"></span></figcaption></figure>
+  <button class="lb-next" type="button" aria-label="Next screen">&#8250;</button>
+</dialog>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme'), lbl=document.getElementById('theme-label');
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');
+  function cur(){ return root.getAttribute('data-theme') || (mq.matches?'dark':'light'); }
+  function sync(){ var d=cur()==='dark'; lbl.textContent=d?'Dark':'Light'; btn.setAttribute('aria-label','Switch to '+(d?'light':'dark')+' theme'); }
+  btn.addEventListener('click',function(){ var n=cur()==='dark'?'light':'dark'; root.setAttribute('data-theme',n); try{localStorage.setItem('theme',n)}catch(e){} sync(); });
+  if(mq.addEventListener) mq.addEventListener('change',sync);
+  sync();
+})();
+(function(){
+  var lb=document.getElementById('lb'); if(!lb||!lb.showModal) return;
+  var img=document.getElementById('lb-img'), ttl=document.getElementById('lb-title'), cnt=document.getElementById('lb-count');
+  var group=[], i=0, opener=null;
+  function show(){ var it=group[i]; img.src=it.href; img.alt=it.alt; ttl.textContent=it.title; cnt.textContent=group.length>1?(i+1)+' / '+group.length:'';
+    lb.querySelector('.lb-prev').hidden=lb.querySelector('.lb-next').hidden=group.length<2; }
+  document.querySelectorAll('figure.shots').forEach(function(fig){
+    var seen={}, items=[];
+    fig.querySelectorAll('a[data-lb]').forEach(function(a){
+      var h=a.getAttribute('href'); if(!(h in seen)){ seen[h]=items.length; var im=a.querySelector('img');
+        items.push({href:h,seq:+(a.dataset.seq||0),title:a.dataset.title||'',alt:(a.dataset.title||(im&&im.alt)||'')}); }
+    });
+    items.sort(function(x,y){return x.seq-y.seq}); items.forEach(function(it,k){ seen[it.href]=k; });
+    fig.querySelectorAll('a[data-lb]').forEach(function(a){
+      var h=a.getAttribute('href');
+      a.addEventListener('click',function(e){ e.preventDefault(); opener=a; group=items; i=seen[h]; show(); lb.showModal(); });
+    });
+  });
+  function step(d){ i=(i+d+group.length)%group.length; show(); }
+  lb.querySelector('.lb-prev').onclick=function(){step(-1)};
+  lb.querySelector('.lb-next').onclick=function(){step(1)};
+  lb.querySelector('.lb-close').onclick=function(){lb.close()};
+  lb.addEventListener('click',function(e){ if(e.target===lb) lb.close(); });
+  lb.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft') step(-1); if(e.key==='ArrowRight') step(1); });
+  lb.addEventListener('close',function(){ img.removeAttribute('src'); if(opener) opener.focus(); });
+})();
+</script>
 </body>
 </html>
